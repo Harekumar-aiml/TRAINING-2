@@ -1,0 +1,22 @@
+
+class Solution:
+    def rotateRight(self, head, k):
+        if not head:
+            return head
+
+        arr = []
+        while head:
+            arr.append(head.val)
+            head = head.next
+
+        k = k % len(arr)
+        arr = arr[-k:] + arr[:-k] if k else arr
+
+        dummy = ListNode(0)
+        temp = dummy
+
+        for i in arr:
+            temp.next = ListNode(i)
+            temp = temp.next
+
+        return dummy.next
